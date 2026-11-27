@@ -1,0 +1,21 @@
+window.__ROST = {
+ "Sopsorteringen!": "sopsortering-01",
+ "Kvar i staden, Kotten har handlat.": "sopsortering-02",
+ "Dra varje sak till rätt tunna!": "sopsortering-03",
+ "Rätt! I papperstunnan": "sopsortering-04",
+ "Rätt! I plasttunnan": "sopsortering-05",
+ "Rätt! I mattunnan": "sopsortering-06",
+ "Oj! Titta på märket.": "sopsortering-07",
+ "Titta, den ska dit!": "sopsortering-08",
+ "Sex saker sorterade! Nu är det fest!": "sopsortering-09",
+ "Allt sorterat! Bra jobbat!": "sopsortering-10",
+ "Mjölkkartongen! Var hör den hemma?": "sopsortering-11",
+ "Tidningen! Var hör den hemma?": "sopsortering-12",
+ "Äggkartongen! Var hör den hemma?": "sopsortering-13",
+ "Flaskan! Var hör den hemma?": "sopsortering-14",
+ "Plastpåsen! Var hör den hemma?": "sopsortering-15",
+ "Yoghurtburken! Var hör den hemma?": "sopsortering-16",
+ "Bananskalet! Var hör det hemma?": "sopsortering-17",
+ "Äppelskrutten! Var hör den hemma?": "sopsortering-18",
+ "Brödskivan! Var hör den hemma?": "sopsortering-19"
+};
