@@ -62,7 +62,8 @@
     fest: [], festKlar: false, festAntal: [0, 0, 0], festFel: 0,
     pause: 0, nasta: null,
     lock: false,
-    gnistor: []
+    gnistor: [],
+    mening: ''
   };
 
   /* ---------- ljud ---------- */
@@ -154,6 +155,9 @@
       ky: binTop - binH * 0.13,
       starR: clamp(Math.min(W, H) * 0.017, 7.5, 13)
     };
+    /* högtalaren: uppläsningen kan höras igen (till vänster om stjärnorna) */
+    var spkR = clamp(topBar * 0.30, 14, 22);
+    L.spk = { x: W - 14 - L.starR - 5 * (L.starR * 2.5) - spkR * 2.0, y: topBar * 0.52, r: spkR };
     if (G.fas === 'spel' || G.fas === 'fest') {
       placeraItem();
     }
@@ -206,6 +210,7 @@
     G.item = { typ: sak.typ, slag: sak.slag, x: L.itemX, y: sakY(sak.typ, L.itemS, L.itemY), s: L.itemS };
     G.hem = { x: L.itemX, y: L.itemY };
     G.forsok = 0; G.hint = false; G.lock = false;
+    G.mening = sak.mening;
     say(sak.mening, true);
   }
 
@@ -227,6 +232,7 @@
     var sak = G.fest.shift();
     G.item = { typ: sak.typ, slag: sak.slag, x: L.itemX, y: sakY(sak.typ, L.itemS, L.itemY), s: L.itemS };
     G.hint = false; G.forsok = 0; G.lock = false;
+    G.mening = sak.mening;
     say(sak.mening, true);
   }
 
@@ -330,6 +336,12 @@
     return dx * dx + dy * dy < c.r * c.r * 1.15;
   }
 
+  function iSpk(p) {
+    if (!L.spk) return false;
+    var dx = p.x - L.spk.x, dy = p.y - L.spk.y, r = L.spk.r * 1.35;
+    return dx * dx + dy * dy < r * r;
+  }
+
   cv.addEventListener('pointerdown', function (e) {
     ac();
     var p = pos(e);
@@ -339,6 +351,8 @@
       if (inneI(p, L.starta) || (p.y > L.starta.y - L.starta.r * 1.6 && p.y < H)) startSpel();
       return;
     }
+    /* högtalaren: hör instruktionen igen */
+    if (iSpk(p)) { say(G.mening || '', true); return; }
     if (G.fas === 'fest' && G.festKlar) {
       if (inneI(p, L.igen)) { startSpel(); return; }
     }
@@ -852,6 +866,33 @@
     ctx.restore();
   }
 
+  /* högtalaren uppe till höger: uppläsningen kan höras igen */
+  function drawSpk(t) {
+    var s = L.spk;
+    if (!s) return;
+    circ(s.x, s.y, s.r, 'rgba(255,255,255,0.82)');
+    ctx.save();
+    ctx.strokeStyle = 'rgba(63,58,52,0.18)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.fillStyle = COL.ink;
+    var r = s.r;
+    ctx.beginPath();
+    ctx.moveTo(s.x - r * 0.46, s.y - r * 0.16);
+    ctx.lineTo(s.x - r * 0.14, s.y - r * 0.16);
+    ctx.lineTo(s.x + r * 0.18, s.y - r * 0.46);
+    ctx.lineTo(s.x + r * 0.18, s.y + r * 0.46);
+    ctx.lineTo(s.x - r * 0.14, s.y + r * 0.16);
+    ctx.lineTo(s.x - r * 0.46, s.y + r * 0.16);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    var pul = 1 + 0.10 * Math.sin(t * 4);
+    ctx.beginPath(); ctx.arc(s.x + r * 0.30, s.y, r * 0.34 * pul, -0.9, 0.9); ctx.stroke();
+    ctx.beginPath(); ctx.arc(s.x + r * 0.30, s.y, r * 0.58 * pul, -0.9, 0.9); ctx.stroke();
+    ctx.restore();
+  }
+
   function drawHUD(t) {
     var max = G.fas === 'spel' ? G.deck.length : 6;
     var n = G.fas === 'spel' ? G.stjarnor : 6;
@@ -1004,6 +1045,8 @@
       return;
     }
 
+    drawSpk(t);
+
     if (G.fas === 'spel' || G.fas === 'fest') {
       drawMound();
       if (G.item) {
@@ -1072,6 +1115,7 @@
         fest: G.fest.map(function (o) { return { typ: o.typ, slag: o.slag }; }),
         festAntal: G.festAntal.slice(),
         igen: L.igen ? { x: Math.round(L.igen.x), y: Math.round(L.igen.y), r: Math.round(L.igen.r) } : null,
+        spk: L.spk ? { x: Math.round(L.spk.x), y: Math.round(L.spk.y), r: Math.round(L.spk.r) } : null,
         festKlar: G.festKlar
       };
     },
