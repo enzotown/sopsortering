@@ -625,22 +625,27 @@
       rr(-9, 7, 18, 4, 2, '#5b8fc9');
       rr(-13, 14, 26, 3, 1.5, '#a9c6e2');
     } else if (typ === 'pase') {
-      ctx.fillStyle = 'rgba(250,250,246,0.92)';
+      /* a plastic carrier bag: a see-through light body, two handles with a hole between, folds */
+      ctx.fillStyle = 'rgba(226,238,245,0.95)';
       ctx.beginPath();
-      ctx.moveTo(-30, -18);
-      ctx.quadraticCurveTo(-22, -46, -8, -18);
-      ctx.lineTo(-4, -24);
-      ctx.quadraticCurveTo(4, -50, 16, -24);
-      ctx.lineTo(30, -18);
-      ctx.lineTo(26, 42); ctx.lineTo(-26, 42); ctx.lineTo(-30, -18);
-      ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#d5d8d0'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.moveTo(-30, -14);
+      ctx.lineTo(-30, -46); ctx.lineTo(-16, -46);
+      ctx.quadraticCurveTo(-14, -22, 0, -22);
+      ctx.quadraticCurveTo(14, -22, 16, -46);
+      ctx.lineTo(30, -46); ctx.lineTo(30, -14);
+      ctx.lineTo(26, 42); ctx.lineTo(-26, 42);
+      ctx.closePath();
+      /* the two handle holes, cut out of the bag */
+      ctx.moveTo(-26, -40); ctx.lineTo(-26, -26); ctx.lineTo(-20, -26); ctx.lineTo(-20, -40); ctx.closePath();
+      ctx.moveTo(20, -40); ctx.lineTo(20, -26); ctx.lineTo(26, -26); ctx.lineTo(26, -40); ctx.closePath();
+      ctx.fill('evenodd');
+      ctx.strokeStyle = '#8fa9b8'; ctx.lineWidth = 2.5; ctx.lineJoin = 'round'; ctx.stroke();
       ctx.save();
-      ctx.globalAlpha = 0.55;
-      rr(-20, 4, 8, 28, 4, '#ffffff');
+      ctx.globalAlpha = 0.7;
+      rr(-20, -2, 7, 30, 3.5, '#ffffff');
       ctx.restore();
-      ctx.strokeStyle = 'rgba(200,205,196,0.9)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(-20, 34); ctx.lineTo(20, 34); ctx.stroke();
+      ctx.strokeStyle = 'rgba(143,169,184,0.8)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-6, -8); ctx.lineTo(-2, 30); ctx.moveTo(10, -6); ctx.lineTo(12, 22); ctx.stroke();
     } else if (typ === 'yoghurt') {
       ctx.fillStyle = '#fbf8f0';
       ctx.beginPath();
