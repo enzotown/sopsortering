@@ -910,8 +910,14 @@
       textFit('Sortera soporna', W / 2, Math.max(22, L.topBar * 0.30), pw, Math.round(clamp(W * 0.045, 17, 30)), COL.ink, 800);
       if (G.fas === 'fest') {
         var kvarF = G.fest.length + (G.item ? 1 : 0);
-        textFit(G.festKlar ? 'Allt sorterat!' : (kvarF + ' saker kvar — dra dem till tunnorna'),
-          W / 2, L.topBar * 0.64, Math.min(W - 30, 560), Math.round(clamp(W * 0.032, 13, 20)), COL.muted, 700);
+        var festTxt = G.festKlar ? 'Allt sorterat!' : (kvarF + ' saker kvar — dra dem till tunnorna');
+        var festFs = Math.round(clamp(W * 0.032, 13, 20)), festY = L.topBar * 0.64;
+        ctx.font = '700 ' + festFs + 'px "Trebuchet MS", ui-rounded, system-ui, sans-serif';
+        /* går texten in under högtalaren (smal telefon)? lägg den under högtalaren i stället */
+        if (W / 2 + Math.min(ctx.measureText(festTxt).width, Math.min(W - 30, 560)) / 2 > L.spk.x - L.spk.r - 4) {
+          festY = Math.max(festY, L.spk.y + L.spk.r + festFs * 0.7 + 2);
+        }
+        textFit(festTxt, W / 2, festY, Math.min(W - 30, 560), festFs, COL.muted, 700);
         return;
       }
       var kvar = G.deck.length;
