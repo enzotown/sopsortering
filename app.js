@@ -12,6 +12,10 @@
   var errs = [];
   window.__errs = errs;
 
+  /* Skolappar's snippet (index.html): the six things are a round, for a teacher's class mode */
+  const report = (name, value) => window.skolappar?.event(name, value);
+  var forstaRatt = 0;   // things put in the right bin at the first try this round
+
   var COL = {
     sky1: '#dcecf7', sky2: '#f8f1df',
     grass: '#a9cf8f', grassD: '#8bb972', grassL: '#c5e0ab',
@@ -199,6 +203,8 @@
     G.pause = 0; G.nasta = null; G.lock = false;
     G.fest = []; G.festKlar = false; G.festAntal = [0, 0, 0]; G.festFel = 0;
     G.deck = byggDeck();
+    forstaRatt = 0;
+    report('round_start');
     layout();
     nastaSak();
   }
@@ -215,6 +221,7 @@
   }
 
   function tillFest() {
+    report('round_done', Math.round(100 * forstaRatt / G.deck.length));
     G.fas = 'fest';
     G.festKlar = false;
     G.item = null; G.drag = null; G.flyg = null;
@@ -249,6 +256,7 @@
     if (binIdx === ratt) {
       G.lock = true;
       G.oppen[binIdx] = 1;
+      if (G.fas === 'spel' && G.forsok === 0) forstaRatt++;
       G.forsok = 0; G.hint = false;
       pling();
       say('Rätt! I ' + (binIdx === 0 ? 'papperstunnan' : binIdx === 1 ? 'plasttunnan' : 'mattunnan'), true);
@@ -286,6 +294,7 @@
       nej();
       sak.x = L.itemX; sak.y = sakY(sak.typ, L.itemS, L.itemY); sak.s = L.itemS;
       G.forsok++;
+      report('hint');
       if (G.forsok >= 2) {
         G.hint = true;
         say('Titta, den ska dit!', true);
